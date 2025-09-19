@@ -1,43 +1,45 @@
-from typing import List,Optional
 from pydantic import BaseModel
 from datetime import datetime
-
-
+from typing import Optional
 
 class NoteBase(BaseModel):
-    title:str
-    content:str 
+    title: str
+    content: str
+
     class Config:
-        orm_mode=True
+        from_attributes = True  # Pydantic v2
 
 class NoteCreate(NoteBase):
-    pass  # used for incoming data (form/API)
+    pass
 
-class NoteOut(NoteBase):
+class NoteOut(BaseModel):
     id: int
+    title: str
+    content: str
     timestamp: datetime
+    user_id: Optional[int] = None
+
+    class Config:
+        from_attributes = True  # ✅ Required for Pydantic v2
+
 
 class UserCreate(BaseModel):
     user_name: str
-    email:str
-    password: str
-
-class UserLogin(BaseModel):
-    email:str
+    email: str
     password: str
 
 class UserOut(BaseModel):
     id: int
     user_name: str
-    email:str
+    email: str
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class UserLogin(BaseModel):
-    email:str
-    password:str
+    email: str
+    password: str
 
-    class Config:
-        orm_mode = True
+class TokenData(BaseModel):
+    email: str
